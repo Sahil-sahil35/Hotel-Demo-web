@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Ranjit Group | Book Your Stay in Bhopal</title>
+    <meta name="description" content="Get in touch with Ranjit Group for bookings, inquiries, and exceptional hospitality services. Contact us via phone, email, or visit our properties in Bhopal.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'navy': '#1a2332',
+                        'gold': '#d4af37',
+                        'cream': '#faf8f5',
+                        'charcoal': '#2d3748',
+                        'beige': '#f7f3e9',
+                        'teal': '#4a9b8e',
+                        'warm-gray': '#6b7280'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Styles */
+        .hero-bg {
+            background: linear-gradient(135deg, #1a2332 0%, #2d3748 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-8px);
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.1) 100%);
+        }
+        
+        .property-contact-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .property-contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .shape:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .shape:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+        
+        .shape:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .reveal-element.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .contact-form {
+            background: linear-gradient(135deg, #faf8f5 0%, #f7f3e9 100%);
+            border: 2px solid #d4af37;
+        }
+        
+        .map-container {
+            height: 400px;
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 2px solid #d4af37;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 1rem;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            border-color: #d4af37;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.1);
+        }
+        
+        .faq-question {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            color: #d4af37;
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-answer.open {
+            max-height: 200px;
+        }
+        
+        .social-link {
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-3px);
+            color: #d4af37;
+        }
+    </style>
+</head>
+<body class="font-inter bg-cream text-charcoal">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="text-2xl font-playfair font-bold text-navy">Ranjit Group</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-charcoal hover:text-gold font-medium transition-colors">Home</a>
+                        <a href="about.html" class="text-charcoal hover:text-gold font-medium transition-colors">About</a>
+                        <a href="properties.html" class="text-charcoal hover:text-gold font-medium transition-colors">Properties</a>
+                        <a href="dining.html" class="text-charcoal hover:text-gold font-medium transition-colors">Dining</a>
+                        <a href="contact.html" class="text-gold font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-charcoal hover:text-gold">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white/95 backdrop-blur-md">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 text-charcoal hover:text-gold font-medium">Home</a>
+                <a href="about.html" class="block px-3 py-2 text-charcoal hover:text-gold font-medium">About</a>
+                <a href="properties.html" class="block px-3 py-2 text-charcoal hover:text-gold font-medium">Properties</a>
+                <a href="dining.html" class="block px-3 py-2 text-charcoal hover:text-gold font-medium">Dining</a>
+                <a href="contact.html" class="block px-3 py-2 text-gold font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg pt-20 pb-16 relative">
+        <div class="floating-shapes">
+            <div class="shape w-20 h-20 bg-gold rounded-full"></div>
+            <div class="shape w-16 h-16 bg-teal rounded-lg"></div>
+            <div class="shape w-12 h-12 bg-gold rounded-full"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="reveal-element">
+                <h1 class="text-5xl md:text-6xl font-playfair font-bold text-white mb-6">
+                    Get In <span class="gradient-text">Touch</span>
+                </h1>
+            </div>
+            
+            <div class="reveal-element">
+                <p class="text-xl md:text-2xl text-white/90 mb-8 max-w-4xl mx-auto leading-relaxed">
+                    We're here to make your stay exceptional. Contact us for bookings, inquiries, 
+                    or any special requests. Experience hospitality that goes beyond expectations.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="py-20 bg-white relative">
+        <div class="floating-shapes">
+            <div class="shape w-16 h-16 bg-teal rounded-full"></div>
+            <div class="shape w-12 h-12 bg-gold rounded-lg"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-4 gap-8">
+                <!-- Phone Contact -->
+                <div class="contact-card rounded-2xl p-6 text-center reveal-element">
+                    <div class="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-playfair font-bold text-navy mb-2">Phone</h3>
+                    <p class="text-warm-gray mb-3">24/7 Reservation Support</p>
+                    <a href="tel:+917551234567" class="text-gold font-semibold hover:underline">+91 755 123 4567</a>
+                    <p class="text-sm text-warm-gray mt-2">Toll-free: 1800-123-4567</p>
+                </div>
+                
+                <!-- Email Contact -->
+                <div class="contact-card rounded-2xl p-6 text-center reveal-element">
+                    <div class="w-16 h-16 bg-teal rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-playfair font-bold text-navy mb-2">Email</h3>
+                    <p class="text-warm-gray mb-3">General Inquiries</p>
+                    <a href="mailto:info@ranjitgroup.com" class="text-teal font-semibold hover:underline">info@ranjitgroup.com</a>
+                    <p class="text-sm text-warm-gray mt-2">reservations@ranjitgroup.com</p>
+                </div>
+                
+                <!-- Location -->
+                <div class="contact-card rounded-2xl p-6 text-center reveal-element">
+                    <div class="w-16 h-16 bg-navy rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-playfair font-bold text-navy mb-2">Address</h3>
+                    <p class="text-warm-gray mb-3">Visit Our Properties</p>
+                    <p class="text-charcoal font-semibold">Bhopal, Madhya Pradesh</p>
+                    <p class="text-sm text-warm-gray mt-2">India 462001</p>
+                </div>
+                
+                <!-- Social Media -->
+                <div class="contact-card rounded-2xl p-6 text-center reveal-element">
+                    <div class="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-playfair font-bold text-navy mb-2">Follow Us</h3>
+                    <p class="text-warm-gray mb-3">Stay Connected</p>
+                    <div class="flex justify-center space-x-3">
+                        <a href="#" class="social-link text-gold hover:text-gold">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link text-gold hover:text-gold">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link text-gold hover:text-gold">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z.017 0z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="py-20 bg-beige relative">
+        <div class="floating-shapes">
+            <div class="shape w-16 h-16 bg-teal rounded-full"></div>
+            <div class="shape w-12 h-12 bg-gold rounded-lg"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="reveal-element">
+                    <h2 class="text-4xl font-playfair font-bold text-navy mb-6">
+                        Send Us a <span class="gradient-text">Message</span>
+                    </h2>
+                    <p class="text-lg text-warm-gray mb-8">
+                        Have a question or need assistance? Fill out the form below and we'll get back to you within 24 hours.
+                    </p>
+                    
+                    <form id="contact-form" class="contact-form rounded-2xl p-8 space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-charcoal mb-2">First Name</label>
+                                <input type="text" name="firstName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent transition-all duration-300" placeholder="Enter your first name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-charcoal mb-2">Last Name</label>
+                                <input type="text" name="lastName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent transition-all duration-300" placeholder="Enter your last name">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-charcoal mb-2">Email Address</label>
+                            <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent transition-all duration-300" placeholder="Enter your email address">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-charcoal mb-2">Phone Number</label>
+                            <input type="tel" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent transition-all duration-300" placeholder="Enter your phone number">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-charcoal mb-2">Subject</label>
+                            <select name="subject" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent transition-all duration-300">
+                                <option value="">Select a subject</option>
+                                <option value="booking">Room Booking</option>
+                                <option value="dining">Restaurant Reservation</option>
+                                <option value="event">Event Inquiry</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="general">General Inquiry</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-charcoal mb-2">Message</label>
+                            <textarea name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent transition-all duration-300" placeholder="Please describe your inquiry or request..."></textarea>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="privacy" name="privacy" required class="mr-3">
+                            <label for="privacy" class="text-sm text-warm-gray">
+                                I agree to the <a href="#" class="text-gold hover:underline">Privacy Policy</a> and <a href="#" class="text-gold hover:underline">Terms of Service</a>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gold hover:bg-yellow-500 text-navy px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:transform hover:scale-105">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Map -->
+                <div class="reveal-element">
+                    <h2 class="text-4xl font-playfair font-bold text-navy mb-6">
+                        Find Our <span class="gradient-text">Properties</span>
+                    </h2>
+                    <p class="text-lg text-warm-gray mb-8">
+                        Located in prime areas of Bhopal, our properties are easily accessible and offer the best of the city.
+                    </p>
+                    
+                    <div id="map" class="map-container mb-8"></div>
+                    
+                    <div class="bg-white rounded-2xl p-6 border-2 border-gold">
+                        <h3 class="text-xl font-playfair font-bold text-navy mb-4">Quick Directions</h3>
+                        <div class="space-y-3 text-warm-gray">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-gold mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <span>15 minutes from Raja Bhoj Airport</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-gold mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 0h6m-6 0l-1 12a2 2 0 002 2h6a2 2 0 002-2l-1-12m-6 0V7a2 2 0 012-2h2a2 2 0 012 2v0"></path>
+                                </svg>
+                                <span>5 minutes from Bhopal Railway Station</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-gold mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                                </svg>
+                                <span>Valet parking available at all properties</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Contacts -->
+    <section class="py-20 bg-white relative">
+        <div class="floating-shapes">
+            <div class="shape w-16 h-16 bg-teal rounded-full"></div>
+            <div class="shape w-12 h-12 bg-gold rounded-lg"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="text-4xl md:text-5xl font-playfair font-bold text-navy mb-6">
+                    Contact Our <span class="gradient-text">Properties</span>
+                </h2>
+                <p class="text-xl text-warm-gray max-w-3xl mx-auto">
+                    Reach out to specific properties for direct assistance and personalized service
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Lakeview -->
+                <div class="property-contact-card shadow-lg reveal-element">
+                    <div class="h-48 bg-gradient-to-br from-gold/20 to-gold/10 flex items-center justify-center">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.thegreenwichhotel.com/4630016cc4f1d0dd1a54de414012b7c153050641.jpg" 
+                             alt="Ranjit's Lakeview" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-playfair font-bold text-navy mb-2">Ranjit's Lakeview</h3>
+                        <p class="text-warm-gray mb-4">Luxury hotel with stunning lake views</p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm">
+                                <svg class="w-4 h-4 text-gold mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                </svg>
+                                <span>+91 755 123 4568</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <svg class="w-4 h-4 text-gold mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                                <span>lakeview@ranjitgroup.com</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <svg class="w-4 h-4 text-gold mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <span>Lakefront, Bhopal</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <a href="tel:+917551234568" class="bg-gold hover:bg-yellow-500 text-navy px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300">
+                                Call Now
+                            </a>
+                            <a href="mailto:lakeview@ranjitgroup.com" class="border-2 border-gold text-gold px-4 py-2 rounded-full text-sm font-semibold hover:bg-gold hover:text-navy transition-all duration-300">
+                                Email
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Legacy -->
+                <div class="property-contact-card shadow-lg reveal-element">
+                    <div class="h-48 bg-gradient-to-br from-teal/20 to-teal/10 flex items-center justify-center">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.sayhotel.gr/eecc5734cdf0435f570137cf8c8ce8f7399979d3.jpg" 
+                             alt="Hotel Ranjit Legacy" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-playfair font-bold text-navy mb-2">Hotel Ranjit Legacy</h3>
+                        <p class="text-warm-gray mb-4">Modern business hotel in city center</p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm">
+                                <svg class="w-4 h-4 text-teal mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                </svg>
+                                <span>+91 755 123 4569</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <svg class="w-4 h-4 text-teal mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                                <span>legacy@ranjitgroup.com</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <svg class="w-4 h-4 text-teal mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <span>City Center, Bhopal</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <a href="tel:+917551234569" class="bg-teal hover:bg-teal-600 text-white px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300">
+                                Call Now
+                            </a>
+                            <a href="mailto:legacy@ranjitgroup.com" class="border-2 border-teal text-teal px-4 py-2 rounded-full text-sm font-semibold hover:bg-teal hover:text-white transition-all duration-300">
+                                Email
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Landmarc -->
+                <div class="property-contact-card shadow-lg reveal-element">
+                    <div class="h-48 bg-gradient-to-br from-navy/20 to-navy/10 flex items-center justify-center">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.editionhotels.com/a20278439d57fb23eb18186d029d3e98149c0f01.jpg" 
+                             alt="Ranjit Landmarc" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-playfair font-bold text-navy mb-2">Ranjit Landmarc</h3>
+                        <p class="text-warm-gray mb-4">Boutique luxury with personalized service</p>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm">
+                                <svg class="w-4 h-4 text-navy mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                </svg>
+                                <span>+91 755 123 4570</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <svg class="w-4 h-4 text-navy mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                                <span>landmarc@ranjitgroup.com</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <svg class="w-4 h-4 text-navy mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <span>VIP Road, Bhopal</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <a href="tel:+917551234570" class="bg-navy hover:bg-gray-800 text-white px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300">
+                                Call Now
+                            </a>
+                            <a href="mailto:landmarc@ranjitgroup.com" class="border-2 border-navy text-navy px-4 py-2 rounded-full text-sm font-semibold hover:bg-navy hover:text-white transition-all duration-300">
+                                Email
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-navy relative">
+        <div class="floating-shapes">
+            <div class="shape w-20 h-20 bg-gold rounded-full"></div>
+            <div class="shape w-16 h-16 bg-teal rounded-lg"></div>
+            <div class="shape w-12 h-12 bg-gold rounded-full"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="text-4xl md:text-5xl font-playfair font-bold text-white mb-6">
+                    Frequently Asked <span class="gradient-text">Questions</span>
+                </h2>
+                <p class="text-xl text-white/80 max-w-3xl mx-auto">
+                    Find quick answers to common questions about our services and facilities
+                </p>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="faq-item p-6 reveal-element">
+                    <div class="faq-question flex justify-between items-center">
+                        <h3 class="text-lg font-semibold text-charcoal">What is the check-in and check-out time?</h3>
+                        <svg class="w-5 h-5 text-gold transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer mt-4">
+                        <p class="text-warm-gray">Check-in time is 2:00 PM and check-out time is 12:00 PM. Early check-in and late check-out are available upon request and subject to availability.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item p-6 reveal-element">
+                    <div class="faq-question flex justify-between items-center">
+                        <h3 class="text-lg font-semibold text-charcoal">Do you offer airport transfer services?</h3>
+                        <svg class="w-5 h-5 text-gold transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer mt-4">
+                        <p class="text-warm-gray">Yes, we provide airport transfer services for all our guests. Please inform us of your flight details at least 24 hours in advance to arrange pickup.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item p-6 reveal-element">
+                    <div class="faq-question flex justify-between items-center">
+                        <h3 class="text-lg font-semibold text-charcoal">Are pets allowed in your hotels?</h3>
+                        <svg class="w-5 h-5 text-gold transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer mt-4">
+                        <p class="text-warm-gray">We are a pet-friendly hotel group. Pets are welcome at all our properties with a nominal fee. Please inform us in advance about your pet's arrival.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item p-6 reveal-element">
+                    <div class="faq-question flex justify-between items-center">
+                        <h3 class="text-lg font-semibold text-charcoal">What dining options are available?</h3>
+                        <svg class="w-5 h-5 text-gold transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer mt-4">
+                        <p class="text-warm-gray">Each property features multiple dining options including fine dining restaurants, casual cafes, and 24-hour room service. We also cater to special dietary requirements.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item p-6 reveal-element">
+                    <div class="faq-question flex justify-between items-center">
+                        <h3 class="text-lg font-semibold text-charcoal">Do you have conference and event facilities?</h3>
+                        <svg class="w-5 h-5 text-gold transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer mt-4">
+                        <p class="text-warm-gray">Yes, all our properties feature state-of-the-art conference rooms and banquet halls suitable for business meetings, weddings, and social events.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-gradient-to-r from-navy to-charcoal relative">
+        <div class="floating-shapes">
+            <div class="shape w-20 h-20 bg-gold rounded-full"></div>
+            <div class="shape w-16 h-16 bg-teal rounded-lg"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8 reveal-element">
+            <h2 class="text-4xl md:text-5xl font-playfair font-bold text-white mb-6">
+                Ready to Experience <span class="gradient-text">Excellence</span>?
+            </h2>
+            <p class="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
+                Don't wait to create unforgettable memories. Book your stay today and discover why 
+                we've been the preferred choice for discerning travelers for over 50 years.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="properties.html" class="bg-gold hover:bg-yellow-500 text-navy px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:transform hover:scale-105">
+                    Book Your Stay
+                </a>
+                <a href="dining.html" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-navy transition-all duration-300">
+                    Reserve Dining
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <h3 class="text-2xl font-playfair font-bold text-gold mb-4">Ranjit Group</h3>
+                    <p class="text-white/80 mb-4">
+                        Excellence in hospitality for over 50 years. Three distinctive properties offering luxury accommodations, 
+                        fine dining, and exceptional service in the heart of Bhopal.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gold hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gold hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gold hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z.017 0z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-gold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-white hover:text-gold transition-colors">About Us</a></li>
+                        <li><a href="properties.html" class="text-white hover:text-gold transition-colors">Our Properties</a></li>
+                        <li><a href="dining.html" class="text-white hover:text-gold transition-colors">Dining</a></li>
+                        <li><a href="contact.html" class="text-white hover:text-gold transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-gold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-white/80">
+                        <p>📞 +91 755 123 4567</p>
+                        <p>📧 info@ranjitgroup.com</p>
+                        <p>📍 Bhopal, Madhya Pradesh</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/60">
+                <p>&copy; 2024 Ranjit Group. All rights reserved. | Excellence in Hospitality Since 1970</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize map
+        let map;
+        
+        function initMap() {
+            // Bhopal coordinates
+            const bhopalCenter = [23.2599, 77.4126];
+            
+            map = L.map('map').setView(bhopalCenter, 12);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+            
+            // Property locations (approximate coordinates for Bhopal areas)
+            const properties = [
+                {
+                    name: "Ranjit's Lakeview",
+                    coords: [23.2500, 77.4000], // Lakefront area
+                    address: "Lakefront, Bhopal"
+                },
+                {
+                    name: "Hotel Ranjit Legacy",
+                    coords: [23.2700, 77.4200], // City center
+                    address: "City Center, Bhopal"
+                },
+                {
+                    name: "Ranjit Landmarc",
+                    coords: [23.2800, 77.4300], // VIP Road area
+                    address: "VIP Road, Bhopal"
+                }
+            ];
+            
+            properties.forEach(property => {
+                const marker = L.marker(property.coords).addTo(map);
+                marker.bindPopup(`<b>${property.name}</b><br>${property.address}`);
+            });
+        }
+        
+        // FAQ functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize map
+            initMap();
+            
+            // FAQ toggle functionality
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+                const icon = question.querySelector('svg');
+                
+                question.addEventListener('click', function() {
+                    const isOpen = answer.classList.contains('open');
+                    
+                    // Close all other FAQ items
+                    faqItems.forEach(otherItem => {
+                        const otherAnswer = otherItem.querySelector('.faq-answer');
+                        const otherIcon = otherItem.querySelector('.faq-question svg');
+                        otherAnswer.classList.remove('open');
+                        otherIcon.style.transform = 'rotate(0deg)';
+                    });
+                    
+                    // Toggle current item
+                    if (!isOpen) {
+                        answer.classList.add('open');
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+            
+            // Contact form submission
+            document.getElementById('contact-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData);
+                
+                // Show loading state
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Sending...';
+                submitBtn.disabled = true;
+                
+                // Simulate form submission
+                setTimeout(() => {
+                    // Show success message
+                    const successDiv = document.createElement('div');
+                    successDiv.className = 'success-message bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mt-4';
+                    successDiv.innerHTML = '<strong>Success!</strong> Your message has been sent. We will get back to you within 24 hours.';
+                    
+                    this.appendChild(successDiv);
+                    this.reset();
+                    
+                    // Reset button
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // Remove success message after 5 seconds
+                    setTimeout(() => {
+                        successDiv.remove();
+                    }, 5000);
+                }, 2000);
+            });
+        });
+    </script>
+    <script src="main.js"></script>
+</body>
+</html>

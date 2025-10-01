@@ -1,0 +1,313 @@
+{
+  "company": {
+    "name": "Ranjit Group",
+    "founded": 1970,
+    "tagline": "Excellence in Hospitality for Over 50 Years",
+    "description": "The Ranjit Group is a premier hotel chain in Bhopal that has served the hospitality industry for over 50 years. Founded in 1970, the group has grown to become one of the leading hotel chains in Bhopal, with three distinctively different hotels in three strategic locations across the City.",
+    "mission": "To provide exceptional hospitality experiences that exceed guest expectations through personalized service, luxurious accommodations, and attention to detail.",
+    "vision": "To be the most preferred hospitality brand in Central India, known for our commitment to excellence and innovation in service.",
+    "values": ["Excellence", "Hospitality", "Innovation", "Integrity", "Teamwork"],
+    "contact": {
+      "phone": "+91 755 123 4567",
+      "email": "info@ranjitgroup.com",
+      "address": "Bhopal, Madhya Pradesh, India"
+    }
+  },
+  "properties": [
+    {
+      "id": "lakeview",
+      "name": "Ranjit's Lakeview",
+      "type": "luxury-hotel",
+      "location": "Lakefront, Bhopal",
+      "rating": 4.5,
+      "description": "Experience luxury by the lake at our flagship property, offering breathtaking views and world-class amenities.",
+      "features": ["Lake View Rooms", "Multi-Cuisine Restaurant", "Banquet Halls", "Swimming Pool", "Spa & Wellness"],
+      "amenities": ["Free WiFi", "Parking", "Room Service", "Fitness Center", "Business Center"],
+      "rooms": [
+        {
+          "type": "Deluxe Room",
+          "size": "350 sq ft",
+          "price": 4500,
+          "features": ["Lake View", "King Bed", "AC", "Mini Bar", "TV"]
+        },
+        {
+          "type": "Suite",
+          "size": "650 sq ft",
+          "price": 7500,
+          "features": ["Lake View", "Living Area", "King Bed", "AC", "Mini Bar", "TV"]
+        }
+      ],
+      "restaurants": [
+        {
+          "name": "Laziz",
+          "cuisine": "Multi-Cuisine",
+          "timings": "7:00 AM - 11:00 PM",
+          "description": "Fine dining with lake views"
+        }
+      ],
+      "images": ["lakeview-exterior.jpg", "lakeview-lobby.jpg", "lakeview-room.jpg"]
+    },
+    {
+      "id": "legacy",
+      "name": "Hotel Ranjit Legacy",
+      "type": "business-hotel",
+      "location": "City Center, Bhopal",
+      "rating": 4.2,
+      "description": "Modern business hotel in the heart of Bhopal, perfect for corporate travelers and events.",
+      "features": ["Business Center", "Conference Rooms", "Restaurant", "Bar", "Fitness Center"],
+      "amenities": ["Free WiFi", "Parking", "Room Service", "Laundry", "Concierge"],
+      "rooms": [
+        {
+          "type": "Standard Room",
+          "size": "300 sq ft",
+          "price": 3500,
+          "features": ["City View", "Queen Bed", "AC", "TV", "Work Desk"]
+        },
+        {
+          "type": "Executive Room",
+          "size": "450 sq ft",
+          "price": 5500,
+          "features": ["City View", "King Bed", "AC", "Mini Bar", "TV", "Work Desk"]
+        }
+      ],
+      "restaurants": [
+        {
+          "name": "Legacy Restaurant",
+          "cuisine": "Indian & Continental",
+          "timings": "6:30 AM - 10:30 PM",
+          "description": "All-day dining with business facilities"
+        }
+      ],
+      "images": ["legacy-exterior.jpg", "legacy-lobby.jpg", "legacy-room.jpg"]
+    },
+    {
+      "id": "landmarc",
+      "name": "Ranjit Landmarc",
+      "type": "boutique-hotel",
+      "location": "VIP Road, Bhopal",
+      "rating": 4.7,
+      "description": "Boutique luxury experience with personalized service and contemporary design.",
+      "features": ["Boutique Rooms", "Rooftop Restaurant", "Bar", "Banquet", "Garden"],
+      "amenities": ["Free WiFi", "Valet Parking", "Room Service", "Garden Restaurant", "Event Space"],
+      "rooms": [
+        {
+          "type": "Premium Room",
+          "size": "400 sq ft",
+          "price": 6500,
+          "features": ["Garden View", "King Bed", "AC", "Mini Bar", "Smart TV"]
+        },
+        {
+          "type": "Landmarc Suite",
+          "size": "800 sq ft",
+          "price": 12000,
+          "features": ["Garden View", "Separate Living", "King Bed", "AC", "Mini Bar", "Smart TV"]
+        }
+      ],
+      "restaurants": [
+        {
+          "name": "High Spirits",
+          "cuisine": "Pub & Grille",
+          "timings": "11:00 AM - 12:00 AM",
+          "description": "Rooftop bar and grille with city views"
+        },
+        {
+          "name": "Palms",
+          "cuisine": "Multi-Cuisine",
+          "timings": "7:00 AM - 11:00 PM",
+          "description": "Garden restaurant with outdoor seating"
+        }
+      ],
+      "images": ["landmarc-exterior.jpg", "landmarc-lobby.jpg", "landmarc-room.jpg"]
+    }
+  ],
+  "restaurants": [
+    {
+      "id": "laziz",
+      "name": "Laziz",
+      "property": "lakeview",
+      "cuisine": "Multi-Cuisine",
+      "description": "Fine dining restaurant offering authentic Indian, Chinese, and Continental cuisines with lake views.",
+      "timings": "7:00 AM - 11:00 PM",
+      "specialties": ["Butter Chicken", "Dal Makhani", "Tandoori Platter", "Fresh Seafood"],
+      "features": ["Lake View", "Outdoor Seating", "Private Dining", "Live Music"],
+      "menu": [
+        {"category": "Appetizers", "items": [...]},
+        {"category": "Main Course", "items": [...]},
+        {"category": "Desserts", "items": [...]},
+        {"category": "Beverages", "items": [...]}
+      ]
+    },
+    {
+      "id": "high-spirits",
+      "name": "High Spirits - Pub & Grille",
+      "property": "landmarc",
+      "cuisine": "Continental & Bar",
+      "description": "Rooftop pub and grille offering premium drinks and grilled specialties with panoramic city views.",
+      "timings": "11:00 AM - 12:00 AM",
+      "specialties": ["Grilled Steaks", "Craft Cocktails", "Burgers", "Seafood Platter"],
+      "features": ["Rooftop Seating", "City Views", "Live Sports", "DJ Nights"],
+      "menu": [
+        {"category": "Starters", "items": [...]},
+        {"category": "Grilled Items", "items": [...]},
+        {"category": "Beverages", "items": [...]},
+        {"category": "Desserts", "items": [...]}
+      ]
+    },
+    {
+      "id": "palms",
+      "name": "Palms",
+      "property": "landmarc",
+      "cuisine": "Multi-Cuisine",
+      "description": "Garden restaurant surrounded by palm trees, offering a serene dining experience with outdoor seating.",
+      "timings": "7:00 AM - 11:00 PM",
+      "specialties": ["Barbecue", "Continental", "Indian Thali", "Fresh Salads"],
+      "features": ["Garden Setting", "Outdoor Seating", "Family Friendly", "Buffet Available"],
+      "menu": [
+        {"category": "Breakfast", "items": [...]},
+        {"category": "Lunch", "items": [...]},
+        {"category": "Dinner", "items": [...]},
+        {"category": "Buffet", "items": [...]}
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "id": 1,
+      "name": "Rajesh Sharma",
+      "location": "Mumbai",
+      "rating": 5,
+      "text": "Excellent service and beautiful property. The lake view from our room was breathtaking. Staff was very courteous and helpful.",
+      "property": "lakeview",
+      "date": "2024-01-15"
+    },
+    {
+      "id": 2,
+      "name": "Priya Patel",
+      "location": "Delhi",
+      "rating": 4,
+      "text": "Great location in the city center. Perfect for business meetings. The conference facilities are top-notch.",
+      "property": "legacy",
+      "date": "2024-02-20"
+    },
+    {
+      "id": 3,
+      "name": "Amit Singh",
+      "location": "Bhopal",
+      "rating": 5,
+      "text": "Landmarc is truly a gem! The rooftop restaurant has amazing views and the food is exceptional. Highly recommended.",
+      "property": "landmarc",
+      "date": "2024-03-10"
+    },
+    {
+      "id": 4,
+      "name": "Sunita Verma",
+      "location": "Indore",
+      "rating": 4,
+      "text": "Wonderful experience at Laziz restaurant. The lake view dining was romantic and the food was delicious.",
+      "property": "lakeview",
+      "date": "2024-03-25"
+    },
+    {
+      "id": 5,
+      "name": "Vikram Malhotra",
+      "location": "Pune",
+      "rating": 5,
+      "text": "Outstanding hospitality! The staff went above and beyond to make our stay comfortable. Will definitely visit again.",
+      "property": "landmarc",
+      "date": "2024-04-05"
+    }
+  ],
+  "awards": [
+    {
+      "title": "Best Luxury Hotel Chain",
+      "organization": "Hospitality India Awards",
+      "year": 2023
+    },
+    {
+      "title": "Excellence in Service",
+      "organization": "Travel & Tourism Awards",
+      "year": 2022
+    },
+    {
+      "title": "Best Restaurant in Bhopal",
+      "organization": "Food & Wine Magazine",
+      "year": 2023
+    }
+  ],
+  "facilities": [
+    {
+      "name": "Swimming Pool",
+      "description": "Temperature-controlled outdoor swimming pool with poolside service",
+      "properties": ["lakeview", "landmarc"]
+    },
+    {
+      "name": "Spa & Wellness",
+      "description": "Full-service spa offering massages, facials, and wellness treatments",
+      "properties": ["lakeview"]
+    },
+    {
+      "name": "Fitness Center",
+      "description": "Modern gym with cardio equipment and free weights",
+      "properties": ["lakeview", "legacy", "landmarc"]
+    },
+    {
+      "name": "Business Center",
+      "description": "Fully equipped business center with meeting rooms and printing facilities",
+      "properties": ["legacy", "landmarc"]
+    },
+    {
+      "name": "Banquet Halls",
+      "description": "Elegant banquet halls for weddings, conferences, and events",
+      "properties": ["lakeview", "legacy", "landmarc"]
+    },
+    {
+      "name": "Conference Rooms",
+      "description": "Modern conference facilities with audio-visual equipment",
+      "properties": ["legacy", "landmarc"]
+    }
+  ],
+  "gallery": [
+    {
+      "id": 1,
+      "title": "Lakeview Exterior",
+      "category": "architecture",
+      "property": "lakeview",
+      "image": "lakeview-exterior.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Luxury Suite",
+      "category": "rooms",
+      "property": "lakeview",
+      "image": "luxury-suite.jpg"
+    },
+    {
+      "id": 3,
+      "title": "Laziz Restaurant",
+      "category": "dining",
+      "property": "lakeview",
+      "image": "laziz-restaurant.jpg"
+    },
+    {
+      "id": 4,
+      "title": "Swimming Pool",
+      "category": "amenities",
+      "property": "lakeview",
+      "image": "swimming-pool.jpg"
+    },
+    {
+      "id": 5,
+      "title": "Conference Room",
+      "category": "facilities",
+      "property": "legacy",
+      "image": "conference-room.jpg"
+    },
+    {
+      "id": 6,
+      "title": "High Spirits Bar",
+      "category": "dining",
+      "property": "landmarc",
+      "image": "high-spirits-bar.jpg"
+    }
+  ]
+}

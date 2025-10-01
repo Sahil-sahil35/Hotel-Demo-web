@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranjit Group - Excellence in Hospitality for Over 50 Years</title>
+    <meta name="description" content="Premier hotel chain in Bhopal serving hospitality for over 50 years. Three distinctive hotels offering luxury accommodations, fine dining, and exceptional service.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.3.2/pixi.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    
+    <!-- Splide CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'navy': '#1a2332',
+                        'gold': '#d4af37',
+                        'cream': '#faf8f5',
+                        'charcoal': '#2d3748',
+                        'beige': '#f7f3e9',
+                        'teal': '#4a9b8e',
+                        'warm-gray': '#6b7280'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Styles */
+        .hero-bg {
+            background: linear-gradient(135deg, #1a2332 0%, #2d3748 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .property-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-8px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .property-card img {
+            transition: transform 0.3s ease;
+        }
+        
+        .property-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background: #d4af37;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .reveal-element.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .stats-counter {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #d4af37;
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .shape:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .shape:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+        
+        .shape:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .splide__slide img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        
+        .restaurant-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .restaurant-card:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.1) 100%);
+        }
+    </style>
+</head>
+<body class="font-inter bg-cream text-charcoal">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-2xl font-playfair font-bold text-navy">Ranjit Group</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="nav-link text-charcoal hover:text-gold font-medium">Home</a>
+                        <a href="about.html" class="nav-link text-charcoal hover:text-gold font-medium">About</a>
+                        <a href="properties.html" class="nav-link text-charcoal hover:text-gold font-medium">Properties</a>
+                        <a href="dining.html" class="nav-link text-charcoal hover:text-gold font-medium">Dining</a>
+                        <a href="contact.html" class="nav-link text-charcoal hover:text-gold font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-charcoal hover:text-gold">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white/95 backdrop-blur-md">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 text-charcoal hover:text-gold font-medium">Home</a>
+                <a href="about.html" class="block px-3 py-2 text-charcoal hover:text-gold font-medium">About</a>
+                <a href="properties.html" class="block px-3 py-2 text-charcoal hover:text-gold font-medium">Properties</a>
+                <a href="dining.html" class="block px-3 py-2 text-charcoal hover:text-gold font-medium">Dining</a>
+                <a href="contact.html" class="block px-3 py-2 text-charcoal hover:text-gold font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative">
+        <div id="particle-container" class="particle-canvas"></div>
+        
+        <div class="floating-shapes">
+            <div class="shape w-20 h-20 bg-gold rounded-full"></div>
+            <div class="shape w-16 h-16 bg-teal rounded-lg"></div>
+            <div class="shape w-12 h-12 bg-gold rounded-full"></div>
+        </div>
+        
+        <div class="hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="reveal-element">
+                <h1 class="text-5xl md:text-7xl font-playfair font-bold text-white mb-6">
+                    <span id="typed-text"></span>
+                </h1>
+            </div>
+            
+            <div class="reveal-element">
+                <p class="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    Experience unparalleled hospitality across three distinctive properties in Bhopal. 
+                    Where tradition meets luxury, and every stay becomes a cherished memory.
+                </p>
+            </div>
+            
+            <div class="reveal-element flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="properties.html" class="btn-primary text-navy px-8 py-4 rounded-full font-semibold text-lg inline-flex items-center gap-2">
+                    Explore Properties
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+                <a href="contact.html" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-navy transition-all duration-300">
+                    Book Now
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Company Stats -->
+    <section class="py-20 bg-white relative">
+        <div class="floating-shapes">
+            <div class="shape w-16 h-16 bg-teal rounded-full"></div>
+            <div class="shape w-12 h-12 bg-gold rounded-lg"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="text-4xl md:text-5xl font-playfair font-bold text-navy mb-6">
+                    Our <span class="gradient-text">Legacy</span>
+                </h2>
+                <p class="text-xl text-warm-gray max-w-3xl mx-auto">
+                    For over five decades, we have been setting the standard for hospitality excellence in Bhopal
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center reveal-element">
+                    <div class="stats-counter" data-target="50">0</div>
+                    <p class="text-lg font-semibold text-charcoal">Years of Excellence</p>
+                </div>
+                <div class="text-center reveal-element">
+                    <div class="stats-counter" data-target="3">0</div>
+                    <p class="text-lg font-semibold text-charcoal">Luxury Properties</p>
+                </div>
+                <div class="text-center reveal-element">
+                    <div class="stats-counter" data-target="500">0</div>
+                    <p class="text-lg font-semibold text-charcoal">Rooms & Suites</p>
+                </div>
+                <div class="text-center reveal-element">
+                    <div class="stats-counter" data-target="1000000">0</div>
+                    <p class="text-lg font-semibold text-charcoal">Happy Guests</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Showcase -->
+    <section class="py-20 bg-beige relative">
+        <div class="floating-shapes">
+            <div class="shape w-20 h-20 bg-gold rounded-full"></div>
+            <div class="shape w-16 h-16 bg-teal rounded-lg"></div>
+            <div class="shape w-12 h-12 bg-gold rounded-full"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="text-4xl md:text-5xl font-playfair font-bold text-navy mb-6">
+                    Our <span class="gradient-text">Properties</span>
+                </h2>
+                <p class="text-xl text-warm-gray max-w-3xl mx-auto">
+                    Three distinctive hotels, each offering a unique experience tailored to your needs
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Lakeview Property -->
+                <div class="property-card bg-white rounded-2xl overflow-hidden shadow-lg reveal-element">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.thegreenwichhotel.com/4630016cc4f1d0dd1a54de414012b7c153050641.jpg" 
+                             alt="Ranjit's Lakeview" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-gold text-navy px-3 py-1 rounded-full text-sm font-semibold">
+                            Luxury
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-playfair font-bold text-navy mb-2">Ranjit's Lakeview</h3>
+                        <p class="text-warm-gray mb-4">Experience luxury by the lake with breathtaking views and world-class amenities.</p>
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-gold">
+                                ★★★★★
+                            </div>
+                            <span class="ml-2 text-sm text-warm-gray">4.5/5 (2,341 reviews)</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-beige text-charcoal px-2 py-1 rounded-full text-xs">Lake View</span>
+                            <span class="bg-beige text-charcoal px-2 py-1 rounded-full text-xs">Fine Dining</span>
+                            <span class="bg-beige text-charcoal px-2 py-1 rounded-full text-xs">Spa</span>
+                        </div>
+                        <a href="properties.html#lakeview" class="btn-primary text-navy px-6 py-3 rounded-full font-semibold inline-flex items-center gap-2 w-full justify-center">
+                            View Details
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Legacy Property -->
+                <div class="property-card bg-white rounded-2xl overflow-hidden shadow-lg reveal-element">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.sayhotel.gr/eecc5734cdf0435f570137cf8c8ce8f7399979d3.jpg" 
+                             alt="Hotel Ranjit Legacy" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-teal text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            Business
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-playfair font-bold text-navy mb-2">Hotel Ranjit Legacy</h3>
+                        <p class="text-warm-gray mb-4">Modern business hotel in the heart of Bhopal, perfect for corporate travelers.</p>
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-gold">
+                                ★★★★☆
+                            </div>
+                            <span class="ml-2 text-sm text-warm-gray">4.2/5 (1,876 reviews)</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-beige text-charcoal px-2 py-1 rounded-full text-xs">City Center</span>
+                            <span class="bg-beige text-charcoal px-2 py-1 rounded-full text-xs">Business</span>
+                            <span class="bg-beige text-charcoal px-2 py-1 rounded-full text-xs">Conference</span>
+                        </div>
+                        <a href="properties.html#legacy" class="btn-primary text-navy px-6 py-3 rounded-full font-semibold inline-flex items-center gap-2 w-full justify-center">
+                            View Details
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Landmarc Property -->
+                <div class="property-card bg-white rounded-2xl overflow-hidden shadow-lg reveal-element">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.editionhotels.com/a20278439d57fb23eb18186d029d3e98149c0f01.jpg" 
+                             alt="Ranjit Landmarc" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-navy text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            Boutique
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-playfair font-bold text-navy mb-2">Ranjit Landmarc</h3>
+                        <p class="text-warm-gray mb-4">Boutique luxury experience with personalized service and contemporary design.</p>
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-gold">
+                                ★★★★★
+                            </div>
+                            <span class="ml-2 text-sm text-warm-gray">4.7/5 (3,124 reviews)</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-beige text-charcoal px-2 py-1 rounded-full text-xs">Boutique</span>
+                            <span class="bg-beige text-charcoal px-2 py-1 rounded-full text-xs">Rooftop</span>
+                            <span class="bg-beige text-charcoal px-2 py-1 rounded-full text-xs">Garden</span>
+                        </div>
+                        <a href="properties.html#landmarc" class="btn-primary text-navy px-6 py-3 rounded-full font-semibold inline-flex items-center gap-2 w-full justify-center">
+                            View Details
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurant Showcase -->
+    <section class="py-20 bg-navy relative">
+        <div class="floating-shapes">
+            <div class="shape w-16 h-16 bg-gold rounded-full"></div>
+            <div class="shape w-12 h-12 bg-teal rounded-lg"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="text-4xl md:text-5xl font-playfair font-bold text-white mb-6">
+                    Culinary <span class="gradient-text">Excellence</span>
+                </h2>
+                <p class="text-xl text-white/80 max-w-3xl mx-auto">
+                    Discover our award-winning restaurants offering diverse cuisines and unforgettable dining experiences
+                </p>
+            </div>
+            
+            <div class="splide" id="restaurant-carousel">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        <li class="splide__slide">
+                            <div class="restaurant-card rounded-2xl p-8 text-center">
+                                <img src="https://kimi-web-img.moonshot.cn/img/www.tgpinternational.com/59fef7864090e8e15a5b9a31f676028640c7450e.jpg" 
+                                     alt="Laziz Restaurant" class="w-full h-48 object-cover rounded-lg mb-6">
+                                <h3 class="text-2xl font-playfair font-bold text-white mb-3">Laziz</h3>
+                                <p class="text-white/80 mb-4">Multi-cuisine fine dining with lake views</p>
+                                <div class="flex justify-center mb-4">
+                                    <div class="flex text-gold">★★★★★</div>
+                                </div>
+                                <a href="dining.html#laziz" class="btn-primary text-navy px-6 py-3 rounded-full font-semibold inline-flex items-center gap-2">
+                                    View Menu
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="restaurant-card rounded-2xl p-8 text-center">
+                                <img src="https://kimi-web-img.moonshot.cn/img/media.timeout.com/4331bd2409579ab26df19072f707601eef956ad8.jpg" 
+                                     alt="High Spirits Bar" class="w-full h-48 object-cover rounded-lg mb-6">
+                                <h3 class="text-2xl font-playfair font-bold text-white mb-3">High Spirits</h3>
+                                <p class="text-white/80 mb-4">Rooftop pub & grille with city views</p>
+                                <div class="flex justify-center mb-4">
+                                    <div class="flex text-gold">★★★★★</div>
+                                </div>
+                                <a href="dining.html#high-spirits" class="btn-primary text-navy px-6 py-3 rounded-full font-semibold inline-flex items-center gap-2">
+                                    View Menu
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="restaurant-card rounded-2xl p-8 text-center">
+                                <img src="https://kimi-web-img.moonshot.cn/img/www.editionhotels.com/a20278439d57fb23eb18186d029d3e98149c0f01.jpg" 
+                                     alt="Palms Restaurant" class="w-full h-48 object-cover rounded-lg mb-6">
+                                <h3 class="text-2xl font-playfair font-bold text-white mb-3">Palms</h3>
+                                <p class="text-white/80 mb-4">Garden restaurant with outdoor seating</p>
+                                <div class="flex justify-center mb-4">
+                                    <div class="flex text-gold">★★★★☆</div>
+                                </div>
+                                <a href="dining.html#palms" class="btn-primary text-navy px-6 py-3 rounded-full font-semibold inline-flex items-center gap-2">
+                                    View Menu
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-white relative">
+        <div class="floating-shapes">
+            <div class="shape w-16 h-16 bg-teal rounded-full"></div>
+            <div class="shape w-12 h-12 bg-gold rounded-lg"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="text-4xl md:text-5xl font-playfair font-bold text-navy mb-6">
+                    Guest <span class="gradient-text">Experiences</span>
+                </h2>
+                <p class="text-xl text-warm-gray max-w-3xl mx-auto">
+                    Hear from our valued guests about their memorable stays with us
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card rounded-2xl p-6 reveal-element">
+                    <div class="flex text-gold mb-4">★★★★★</div>
+                    <p class="text-charcoal mb-4 italic">"Excellent service and beautiful property. The lake view from our room was breathtaking. Staff was very courteous and helpful."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gold rounded-full flex items-center justify-center text-white font-bold mr-4">
+                            RS
+                        </div>
+                        <div>
+                            <p class="font-semibold text-charcoal">Rajesh Sharma</p>
+                            <p class="text-sm text-warm-gray">Mumbai</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card rounded-2xl p-6 reveal-element">
+                    <div class="flex text-gold mb-4">★★★★★</div>
+                    <p class="text-charcoal mb-4 italic">"Landmarc is truly a gem! The rooftop restaurant has amazing views and the food is exceptional. Highly recommended."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-teal rounded-full flex items-center justify-center text-white font-bold mr-4">
+                            AS
+                        </div>
+                        <div>
+                            <p class="font-semibold text-charcoal">Amit Singh</p>
+                            <p class="text-sm text-warm-gray">Bhopal</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card rounded-2xl p-6 reveal-element">
+                    <div class="flex text-gold mb-4">★★★★★</div>
+                    <p class="text-charcoal mb-4 italic">"Outstanding hospitality! The staff went above and beyond to make our stay comfortable. Will definitely visit again."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-navy rounded-full flex items-center justify-center text-white font-bold mr-4">
+                            VM
+                        </div>
+                        <div>
+                            <p class="font-semibold text-charcoal">Vikram Malhotra</p>
+                            <p class="text-sm text-warm-gray">Pune</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-gradient-to-r from-navy to-charcoal relative">
+        <div class="floating-shapes">
+            <div class="shape w-20 h-20 bg-gold rounded-full"></div>
+            <div class="shape w-16 h-16 bg-teal rounded-lg"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8 reveal-element">
+            <h2 class="text-4xl md:text-5xl font-playfair font-bold text-white mb-6">
+                Ready for an <span class="gradient-text">Unforgettable</span> Experience?
+            </h2>
+            <p class="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
+                Book your stay today and discover why we've been the preferred choice for discerning travelers for over 50 years.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html" class="btn-primary text-navy px-8 py-4 rounded-full font-semibold text-lg inline-flex items-center gap-2">
+                    Book Now
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 0h6m-6 0l-1 12a2 2 0 002 2h6a2 2 0 002-2l-1-12m-6 0V7a2 2 0 012-2h2a2 2 0 012 2v0"></path>
+                    </svg>
+                </a>
+                <a href="properties.html" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-navy transition-all duration-300">
+                    View All Properties
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <h3 class="text-2xl font-playfair font-bold text-gold mb-4">Ranjit Group</h3>
+                    <p class="text-white/80 mb-4">
+                        Excellence in hospitality for over 50 years. Three distinctive properties offering luxury accommodations, 
+                        fine dining, and exceptional service in the heart of Bhopal.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gold hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gold hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gold hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z.017 0z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-gold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-white/80 hover:text-gold transition-colors">About Us</a></li>
+                        <li><a href="properties.html" class="text-white/80 hover:text-gold transition-colors">Our Properties</a></li>
+                        <li><a href="dining.html" class="text-white/80 hover:text-gold transition-colors">Dining</a></li>
+                        <li><a href="contact.html" class="text-white/80 hover:text-gold transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-gold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-white/80">
+                        <p>📞 +91 755 123 4567</p>
+                        <p>📧 info@ranjitgroup.com</p>
+                        <p>📍 Bhopal, Madhya Pradesh</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/60">
+                <p>&copy; 2024 Ranjit Group. All rights reserved. | Excellence in Hospitality Since 1970</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
